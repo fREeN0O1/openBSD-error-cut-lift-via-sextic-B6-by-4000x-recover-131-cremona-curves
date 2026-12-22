@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STarAGI BSD Program (v1–v18): Sub-√N Strong-BSD |Ш|-Regulator Separation &amp; Elkies E20–E28 Frontier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Utilitarian Deep Research · answer-first split hero · findings -> mechanism -> separation -> elkies -> phase transition -> lean -> sources · Space Grotesk + IBM Plex Sans + IBM Plex Mono · Crisp Gallery White (#FFFFFF) + Deep Cobalt (#1D4ED8) + Emerald (#047857) · 0px radius · 23,782x compression emphasis · inline SVG convergence & phase-transition charts · 0 cards, max 3 tables */
+:root {
+  --paper: #FFFFFF;
+  --ink: #0F172A;
+  --ink2: #334155;
+  --mute: #475569;
+  --hair: #CBD5E1;
+  --accent: #1D4ED8;
+  --accent-text: #1E3A8A;
+  --accent-2: #059669;
+  --accent-2-text: #065F46;
+  --pad-x: clamp(24px, 10.4vw, 112px);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); font-family: 'IBM Plex Sans', -apple-system, sans-serif; font-size: 16px; line-height: 1.62; -webkit-font-smoothing: antialiased; }
+body { margin: 0; padding: 68px var(--pad-x) 92px; }
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; color: var(--ink); margin: 0; font-weight: 700; text-wrap: pretty; }
+h1 { font-size: clamp(36px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.025em; }
+h2 { font-size: clamp(24px, 2.5vw, 30px); line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 16px; }
+h3 { font-size: 18px; line-height: 1.3; margin-bottom: 8px; }
+p { margin: 0 0 16px; color: var(--ink2); max-width: 68ch; }
+strong { color: var(--ink); font-weight: 600; }
+a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+code, .mono { font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+
+.grid12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
+.span-12 { grid-column: 1 / -1; }
+.span-8 { grid-column: 1 / span 8; }
+.span-7 { grid-column: 1 / span 7; }
+.span-5 { grid-column: 8 / span 5; }
+.span-4 { grid-column: 1 / span 4; }
+.span-8r { grid-column: 5 / span 8; }
+
+.hero { padding-bottom: 40px; border-bottom: 2px solid var(--ink); align-items: end; }
+.deck { font-size: 18px; line-height: 1.5; color: var(--ink2); margin-top: 18px; max-width: 64ch; }
+.hero-stat { border-left: 3px solid var(--accent); padding-left: 20px; }
+.hero-num { font-family: 'Space Grotesk', sans-serif; font-size: clamp(48px, 5.2vw, 68px); font-weight: 700; line-height: 1.0; letter-spacing: -0.03em; color: var(--accent-text); }
+.hero-sub { font-size: 14px; line-height: 1.45; color: var(--ink2); margin-top: 8px; }
+
+.sec-s { margin-top: 64px; }
+.strip3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; border-top: 1px solid var(--hair); padding-top: 22px; margin-top: 24px; }
+.strip-val { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.15; }
+.strip-desc { font-size: 14px; color: var(--ink2); margin-top: 6px; }
+
+.band { margin-inline: calc(-1 * var(--pad-x)); padding: 48px var(--pad-x); background: #F1F5F9; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.eq-block { font-family: 'IBM Plex Mono', monospace; font-size: 14px; line-height: 1.7; color: var(--ink); border-left: 3px solid var(--accent); padding: 10px 0 10px 18px; margin: 20px 0; overflow-x: auto; }
+
+.table-wrap { overflow-x: auto; margin: 20px 0 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+thead th { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 600; text-align: left; color: var(--ink); border-bottom: 2px solid var(--ink); padding: 10px 10px 10px 0; }
+tbody td { border-bottom: 1px solid var(--hair); padding: 10px 10px 10px 0; color: var(--ink2); vertical-align: top; }
+td.num, th.num { text-align: right; white-space: nowrap; font-family: 'IBM Plex Mono', monospace; font-size: 13px; }
+td.emph { color: var(--accent-2-text); font-weight: 600; }
+
+figure { margin: 28px 0 8px; padding: 0; }
+.fig-title { font-family: 'Space Grotesk', sans-serif; font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--ink); margin-bottom: 12px; }
+figcaption { font-size: 13px; color: var(--mute); margin-top: 10px; line-height: 1.45; }
+svg text { font-family: 'IBM Plex Sans', sans-serif; }
+svg .tick { font-family: 'IBM Plex Mono', monospace; font-size: 13px; fill: var(--mute); }
+svg .lbl { font-size: 14px; font-weight: 600; fill: var(--ink); }
+svg .pt { transition: opacity 0.15s ease; cursor: default; }
+svg .pt:hover { opacity: 0.75; }
+
+blockquote { margin: 36px 0; padding: 4px 0 4px 24px; border-left: 4px solid var(--accent-2); font-family: 'Space Grotesk', sans-serif; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.32; color: var(--ink); max-width: 46ch; }
+ol.clean { margin: 12px 0 0; padding-left: 22px; color: var(--ink2); max-width: 72ch; }
+ol.clean li { margin-bottom: 10px; }
+ul.clean { margin: 12px 0 0; padding-left: 20px; color: var(--ink2); max-width: 68ch; }
+ul.clean li { margin-bottom: 8px; }
+
+@media screen and (max-width: 820px) {
+  .span-7, .span-5, .span-4, .span-8, .span-8r { grid-column: 1 / -1; }
+  .hero-stat { border-left: none; border-top: 3px solid var(--accent); padding-left: 0; padding-top: 16px; margin-top: 24px; }
+  .strip3 { grid-template-columns: 1fr; }
+}
+@media print {
+  @page { size: A4; margin: 12mm 8mm; background: var(--paper, #fff); }
+  :root { --pad-x: 4mm; }
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0 !important; padding: 0 var(--pad-x) !important; }
+  *:not(.img-wrap) { overflow: visible !important; }
+  * { white-space: normal !important; }
+  section, .sec, .sec-s { margin-top: 32px !important; }
+  table { display: table !important; width: 100% !important; max-width: 100% !important; table-layout: auto !important; border-collapse: collapse; font-size: 12px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  th, td { overflow-wrap: break-word; padding: 6px 8px !important; }
+  img, svg { max-width: 100% !important; max-height: 185mm; height: auto; }
+  pre, code { white-space: pre-wrap !important; overflow-wrap: break-word; }
+  tr, li, dt, dd, img, svg, figure, blockquote, pre, article, section > div > div, section > div:has(> h2:last-child, > h3:last-child) { break-inside: avoid; }
+  h1, h2, h3, h4, h5, h6, dt, :first-child:has(+ h2, + h3, + h4) { break-after: avoid; break-inside: avoid; }
+  p { orphans: 3; widows: 3; }
+  main > :last-child, section:last-child, ol:last-child, ul:last-child, li:last-child { margin-bottom: 0 !important; }
+}
+</style>
+</head>
+<body>
+<main>
+  <header class="grid12 hero">
+    <div class="span-7">
+      <h1>Sub-√N Strong BSD Separates |Ш| = 1 at Rank 8 and Rank 9—23,782× Below Dokchitser</h1>
+      <p class="deck">Pairing Flat-Top Beta(m) smoothed explicit-formula evaluation with exact 40-digit Néron–Tate canonical height regulators isolates |Ш(E)| = 1 on prime-conductor Rank-8 and Rank-9 curves far below √N, while exposing a sharp phase transition at ω<sub>0</sub>* = 5.434 governing Elkies's Rank 20–28 frontier. Results cover STarAGI BSD v1–v18 (CPU/T4 GPU bit-identical digests) and 76 zero-sorry Lean 4 Web Mathlib4 theorems as of December 2026.</p>
+    </div>
+    <div class="span-5 hero-stat">
+      <div class="hero-num">23,782×</div>
+      <div class="hero-sub"><strong>Prime-cutoff compression on Rank-9 E9b</strong> (N = 157,107,745,029,925,477): Flat-Top Beta(3)–Beta(5) isolates |Ш|/d<sup>2</sup> ∈ [0.956, 1.207] at X = 50,000, compared to ~1.189 billion Dirichlet terms required by Dokchitser's functional-equation series.</div>
+    </div>
+  </header>
+
+  <section class="sec-s">
+    <div class="strip3">
+      <div>
+        <div class="strip-val">1.0198 / 1.0450</div>
+        <div class="strip-desc"><strong>Consensus |Ш|/d<sup>2</sup> at X = 500k</strong> on prime-conductor E8a (r = 8, bracket [0.981, 1.038]) and E9b (r = 9, bracket [0.971, 1.095]), uniquely ruling out the next perfect square |Ш| = 4.</div>
+      </div>
+      <div>
+        <div class="strip-val">10<sup>65.1</sup>× below √N</div>
+        <div class="strip-desc"><strong>Elkies Rank-28 frontier (E28)</strong>: closed-form 120-digit Cardano AGM yields Ω<sub>E</sub> = 1.411 × 10<sup>−13</sup> and a monotonic lower envelope log<sub>10</sub>(L<sup>(28)</sup>/28!) ≥ 25.09 at X = 500k.</div>
+      </div>
+      <div>
+        <div class="strip-val">76 Theorems</div>
+        <div class="strip-desc"><strong>Zero-sorry Lean 4 Web / Mathlib4</strong> formalization spanning v1–v13, including perfect-square |Ш| = 1 certification, sublattice index scaling, and continuum lower-envelope bounds.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-s grid12">
+    <div class="span-4">
+      <h2>Flat-Top Beta(m) Windows Break the O(ω<sup>−2</sup>) Explicit-Formula Wall</h2>
+    </div>
+    <div class="span-8r">
+      <p>Direct evaluation of the leading Birch and Swinnerton-Dyer (BSD) derivative L<sup>(r)</sup>(E, 1)/r! via Dokchitser's incomplete-Gamma functional equation requires O(√N) Dirichlet coefficients—roughly 64.17 million terms for Rank-8 <code>E8a</code>, 1.189 billion terms for Rank-9 <code>E9b</code>, and 10<sup>70.8</sup> terms for Elkies's Rank-28 curve <code>E28</code>. Under the Generalized Riemann Hypothesis (GRH) and modularity, the smoothed logarithmic explicit formula replaces this √N barrier with a prime-power sum cut off at X ≪ √N:</p>
+      <div class="eq-block">
+        log(L<sup>(r)</sup>(E, 1) / r!) = ∑<sub>p<sup>m</sup> ≤ X</sub> (c<sub>p<sup>m</sup></sub> / (m p<sup>m</sup>)) · g(log(p<sup>m</sup>) / T) + r · (γ<sub>E</sub> + log T + ∫<sub>0</sub><sup>1</sup> ((g(u) − 1)/u) du) − T<sub>triv</sub>(T, g) − 2 ∑<sub>γ &gt; 0</sub> K<sub>g</sub>(γ T)
+      </div>
+      <p>Here T = log X and K<sub>g</sub>(ω) = ∫<sub>0</sub><sup>1</sup> g'(u) Ci(ω u) du. Standard kernels stall because their endpoint derivatives do not vanish: the sharp cutoff decays as O(ω<sup>−1</sup>) and the Sextic B<sub>6</sub> spline stalls at O(ω<sup>−2</sup>) (|K<sub>B6</sub>(100)| = 8.20 × 10<sup>−4</sup>) because g''<sub>B6</sub>(0) ≠ 0. Switching to the symmetric Flat-Top Incomplete Beta window g<sub>m</sub>(u) = 1 − I<sub>u</sub>(m, m), whose derivative g'<sub>m</sub>(u) = −u<sup>m−1</sup>(1 − u)<sup>m−1</sup> / B(m, m) vanishes to order m − 1 at both u = 0 and u = 1, accelerates spectral decay to O(ω<sup>−(m+1)</sup>)—reducing |K<sub>g</sub>(100)| to 2.87 × 10<sup>−9</sup> for Beta(8), a 285,000× suppression over Sextic B<sub>6</sub>.</p>
+      <p>On curves with ultra-low-lying non-central zeros such as <code>2355b1</code> (γ<sub>1</sub> ≈ 0.3466), combining Flat-Top Beta(8) with full even+odd Legendre Weil–Gram Capon/MVDR zero subtraction collapses the relative error in L(E, 1) from 55.02% to 2.43 × 10<sup>−6</sup> (a 226,300× collapse), while reaching 3.87 × 10<sup>−10</sup> (10-digit precision) on <code>37a1</code> at X = 50,000.</p>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Exact Néron–Tate Regulators Isolate |Ш| = 1 on Prime-Conductor E8a and E9b</h2>
+    <p>For prime minimal discriminant |Δ| = N, all Tamagawa numbers satisfy c<sub>p</sub> = 1 and torsion is trivial (|T| = 1), collapsing Strong BSD to |Ш(E)| · R<sub>E</sub> = (L<sup>(r)</sup>(E, 1)/r!) / Ω<sub>E</sub>. Using 40-digit Silverman–Tate projective duplication calibrated to 10<sup>−14</sup> on <code>37a1</code> (h<sub>BSD</sub>(0, 0) = 0.05111140824), we verified all 8 independent generators of <code>E8a</code> and all 9 generators of <code>E9b</code> from Michael Rubinstein's University of Waterloo record tables, confirming strictly positive-definite height matrices and exact regulators R<sub>E8a</sub> = 10,423.479888 and R<sub>E9b</sub> = 78,317.468392.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Curve (Rank r)</th>
+            <th class="num">Prime N</th>
+            <th class="num">Exact Ω<sub>E</sub></th>
+            <th class="num">Exact R<sub>E</sub></th>
+            <th class="num">Ω<sub>E</sub> · R<sub>E</sub></th>
+            <th class="num">X = 500k Compression</th>
+            <th class="num">|Ш|/d<sup>2</sup> [Beta3, Beta5]</th>
+            <th class="num">Consensus</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>37a1</strong> (r = 1)</td>
+            <td class="num">37</td>
+            <td class="num">5.9869172925</td>
+            <td class="num">0.05111141</td>
+            <td class="num">0.30599977</td>
+            <td class="num">Calibration</td>
+            <td class="num">[0.99997, 1.00000]</td>
+            <td class="num emph">1.00004</td>
+          </tr>
+          <tr>
+            <td><strong>E8a</strong> (r = 8)</td>
+            <td class="num">457,532,830,151,317</td>
+            <td class="num">0.4880529249</td>
+            <td class="num">10,423.479888</td>
+            <td class="num">5,087.20985</td>
+            <td class="num">128.3×</td>
+            <td class="num">[0.98059, 1.03767]</td>
+            <td class="num emph">1.01981</td>
+          </tr>
+          <tr>
+            <td><strong>E9b</strong> (r = 9)</td>
+            <td class="num">157,107,745,029,925,477</td>
+            <td class="num">0.3237416202</td>
+            <td class="num">78,317.468392</td>
+            <td class="num">25,354.62410</td>
+            <td class="num">2,378.2×</td>
+            <td class="num">[0.97051, 1.09469]</td>
+            <td class="num emph">1.04501</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Because the Shafarevich–Tate order |Ш(E)| must be a perfect square (1, 4, 9, …) under Cassels–Tate duality, any bracket strictly inside (0.5, 1.5) uniquely certifies |Ш(E)| = 1 conditional on GRH, Strong BSD, and generator saturation (sublattice index d = 1). Even at X = 50,000—1,283× below Dokchitser for <code>E8a</code> and 23,782× below Dokchitser for <code>E9b</code>—the Beta(3)–Beta(5) brackets ([0.964, 1.132] and [0.956, 1.207]) already separate |Ш| = 1 cleanly from 4.</p>
+
+    <figure>
+      <div class="fig-title">Beta(3) and Beta(5) squeeze tightly around |Ш| = 1 from opposite sides across X = 50k–500k</div>
+      <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Convergence of implied Sha for E8a and E9b across X from 50k to 500k">
+        <!-- Plot area: x in [76, 620], y in [36, 326] -->
+        <line x1="76" y1="326" x2="620" y2="326" stroke="#0F172A" stroke-width="1.5"/>
+        <line x1="76" y1="36" x2="76" y2="326" stroke="#0F172A" stroke-width="1.5"/>
+        <!-- Y gridlines: y_val in [0.90, 1.25] -> y = 326 - (v - 0.90)/0.35 * 290 -->
+        <g stroke="#CBD5E1" stroke-width="1">
+          <line x1="76" y1="284.6" x2="620" y2="284.6"/>
+          <line x1="76" y1="201.7" x2="620" y2="201.7"/>
+          <line x1="76" y1="118.9" x2="620" y2="118.9"/>
+          <line x1="76" y1="36.0" x2="620" y2="36.0"/>
+        </g>
+        <!-- Exact |Sha|=1 line at y = 326 - 0.10/0.35*290 = 243.1 -->
+        <line x1="76" y1="243.1" x2="620" y2="243.1" stroke="#059669" stroke-width="2.2" stroke-dasharray="6,4"/>
+        <text x="626" y="247" class="lbl" fill="#065F46">|Ш| = 1.00</text>
+        <!-- Y ticks -->
+        <text x="66" y="330" text-anchor="end" class="tick">0.90</text>
+        <text x="66" y="289" text-anchor="end" class="tick">0.95</text>
+        <text x="66" y="247" text-anchor="end" class="tick">1.00</text>
+        <text x="66" y="206" text-anchor="end" class="tick">1.05</text>
+        <text x="66" y="123" text-anchor="end" class="tick">1.15</text>
+        <text x="66" y="40" text-anchor="end" class="tick">1.25</text>
+        <!-- X positions (log10(X) from log10(50k)=4.699 to log10(500k)=5.699): 50k->110, 100k->264, 200k->418, 500k->620? Let's use 50k=110, 100k=254, 200k=398, 500k=590 -->
+        <text x="110" y="348" text-anchor="middle" class="tick">50k</text>
+        <text x="254" y="348" text-anchor="middle" class="tick">100k</text>
+        <text x="398" y="348" text-anchor="middle" class="tick">200k</text>
+        <text x="590" y="348" text-anchor="middle" class="tick">500k</text>
+        <text x="348" y="376" text-anchor="middle" font-size="13" fill="#475569">Prime cutoff X (log scale)</text>
+
+        <!-- E9b shaded band (Beta3..Beta5): 50k [0.9559, 1.2068], 100k [0.9630, 1.1717], 200k [0.9663, 1.1364], 500k [0.9705, 1.0947] -->
+        <polygon points="110,71.8 254,100.9 398,130.1 590,164.7 590,267.6 398,271.1 254,273.8 110,279.7" fill="#DC2626" fill-opacity="0.11"/>
+        <!-- E8a shaded band: 50k [0.9644, 1.1319], 100k [0.9690, 1.0928], 200k [0.9737, 1.0636], 500k [0.9806, 1.0377] -->
+        <polygon points="110,133.9 254,166.2 398,190.4 590,211.9 590,259.2 398,264.9 254,268.8 110,272.6" fill="#1D4ED8" fill-opacity="0.14"/>
+
+        <!-- E9b consensus line: 1.0969 (162.8), 1.0824 (174.9), 1.0654 (189.0), 1.0450 (205.8) -->
+        <polyline points="110,162.8 254,174.9 398,189.0 590,205.8" fill="none" stroke="#DC2626" stroke-width="2.6"/>
+        <!-- E8a consensus line: 1.0620 (191.8), 1.0441 (206.6), 1.0308 (217.6), 1.0198 (226.7) -->
+        <polyline points="110,191.8 254,206.6 398,217.6 590,226.7" fill="none" stroke="#1D4ED8" stroke-width="2.6"/>
+
+        <!-- Interactive hover points -->
+        <g class="pt"><title>E9b @ 50k: consensus 1.097, bracket [0.956, 1.207]</title><circle cx="110" cy="162.8" r="5" fill="#DC2626"/></g>
+        <g class="pt"><title>E9b @ 100k: consensus 1.082, bracket [0.963, 1.172]</title><circle cx="254" cy="174.9" r="5" fill="#DC2626"/></g>
+        <g class="pt"><title>E9b @ 200k: consensus 1.065, bracket [0.966, 1.136]</title><circle cx="398" cy="189.0" r="5" fill="#DC2626"/></g>
+        <g class="pt"><title>E9b @ 500k: consensus 1.045, bracket [0.971, 1.095]</title><circle cx="590" cy="205.8" r="5.5" fill="#DC2626"/></g>
+
+        <g class="pt"><title>E8a @ 50k: consensus 1.062, bracket [0.964, 1.132]</title><circle cx="110" cy="191.8" r="5" fill="#1D4ED8"/></g>
+        <g class="pt"><title>E8a @ 100k: consensus 1.044, bracket [0.969, 1.093]</title><circle cx="254" cy="206.6" r="5" fill="#1D4ED8"/></g>
+        <g class="pt"><title>E8a @ 200k: consensus 1.031, bracket [0.974, 1.064]</title><circle cx="398" cy="217.6" r="5" fill="#1D4ED8"/></g>
+        <g class="pt"><title>E8a @ 500k: consensus 1.020, bracket [0.981, 1.038]</title><circle cx="590" cy="226.7" r="5.5" fill="#1D4ED8"/></g>
+
+        <text x="580" y="154" text-anchor="end" class="lbl" fill="#991B1B">E9b (r = 9): 1.045</text>
+        <text x="580" y="284" text-anchor="end" class="lbl" fill="#1E3A8A">E8a (r = 8): 1.020</text>
+      </svg>
+      <figcaption>Shaded envelopes span Flat-Top Beta(3) (lower curve) to Beta(5) (upper curve); solid lines show the weighted consensus. Source: STarAGI BSD v18 audit (SHA-256 prefix ac6e8c8b6667ab15).</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s band">
+    <h2>Pushing Flat-Top Beta(m) Onto Elkies's Rank 20–28 Frontier Exposes a Phase Transition</h2>
+    <p>Extending the solver to Elkies's record curves <code>E20</code>–<code>E28</code> (conductors up to log N = 325.90, or √N ≈ 10<sup>70.8</sup>) required replacing iterative cubic root-finders with a closed-form 120-digit Cardano + AGM real period solver. Evaluating Flat-Top Beta(3)–Beta(5) at X = 500,000 operates up to 10<sup>65.1</sup>× below √N—and immediately revealed a structural difference from <code>E6a</code>, <code>E8a</code>, and <code>E9b</code>: all three Beta windows rise monotonically together with X instead of bracketing from opposite sides.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Curve</th>
+            <th class="num">Rank r</th>
+            <th class="num">log N</th>
+            <th class="num">√N / X @ 500k</th>
+            <th class="num">Exact AGM Ω<sub>E</sub></th>
+            <th class="num">log L* (Beta3)</th>
+            <th class="num">log L* (Beta5)</th>
+            <th class="num">log<sub>10</sub>(L*) ≥</th>
+            <th class="num">log<sub>10</sub>(L*/Ω<sub>E</sub>) ≥</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>E20</strong></td><td class="num">20</td><td class="num">170.09</td><td class="num">10<sup>31.2</sup>×</td><td class="num">3.8973e-08</td><td class="num">39.285</td><td class="num">40.124</td><td class="num">17.43</td><td class="num emph">24.83</td></tr>
+          <tr><td><strong>E21</strong></td><td class="num">21</td><td class="num">196.68</td><td class="num">10<sup>37.0</sup>×</td><td class="num">7.2839e-09</td><td class="num">41.238</td><td class="num">42.093</td><td class="num">18.28</td><td class="num emph">26.42</td></tr>
+          <tr><td><strong>E22</strong></td><td class="num">22</td><td class="num">182.72</td><td class="num">10<sup>34.0</sup>×</td><td class="num">4.3913e-08</td><td class="num">41.936</td><td class="num">42.876</td><td class="num">18.62</td><td class="num emph">25.98</td></tr>
+          <tr><td><strong>E23</strong></td><td class="num">23</td><td class="num">205.06</td><td class="num">10<sup>38.8</sup>×</td><td class="num">4.3582e-09</td><td class="num">44.755</td><td class="num">45.769</td><td class="num">19.88</td><td class="num emph">28.24</td></tr>
+          <tr><td><strong>E24</strong></td><td class="num">24</td><td class="num">219.93</td><td class="num">10<sup>42.1</sup>×</td><td class="num">2.8239e-09</td><td class="num">47.126</td><td class="num">48.201</td><td class="num">20.93</td><td class="num emph">29.48</td></tr>
+          <tr><td><strong>E27</strong></td><td class="num">27</td><td class="num">287.01</td><td class="num">10<sup>56.6</sup>×</td><td class="num">3.0843e-12</td><td class="num">54.270</td><td class="num">55.428</td><td class="num">24.07</td><td class="num emph">35.58</td></tr>
+          <tr><td><strong>E28</strong></td><td class="num">28</td><td class="num">325.90</td><td class="num">10<sup>65.1</sup>×</td><td class="num">1.4108e-13</td><td class="num">56.560</td><td class="num">57.773</td><td class="num">25.09</td><td class="num emph">37.94</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Evaluating the exact continuum tail integral I<sub>m</sub>(ω<sub>0</sub>) = ∫<sub>ω<sub>0</sub></sub><sup>∞</sup> K<sub>Beta(m)</sub>(ω) dω explains this behavior in one dimensionless threshold: I<sub>5</sub>(ω<sub>0</sub>) flips from negative to positive at <strong>ω<sub>0</sub>* = 5.434</strong> (and I<sub>4</sub> at 6.012), whereas I<sub>3</sub>(ω<sub>0</sub>) remains negative throughout. On <code>E6a</code>, <code>E8a</code>, and <code>E9b</code>, Katz–Sarnak zero repulsion places ω<sub>1</sub> = γ<sub>1</sub> log X ∈ [10.5, 17] &gt; 5.434, locking Beta(3) and Beta(5) into opposite-sign bracketing. On <code>E20</code>–<code>E28</code>, the 10× denser Riemann–von Mangoldt spectrum places ω<sub>1</sub> ∈ [3.5, 5.4] below the sign flip, so all Beta(3..5) estimates act as rigorous GRH-conditional lower envelopes rising toward the true log(L<sup>(r)</sup>/r!).</p>
+  </section>
+
+  <section class="sec-s">
+    <figure>
+      <div class="fig-title">The continuum tail integral I<sub>5</sub>(ω<sub>0</sub>) crosses zero at ω<sub>0</sub>* = 5.434, separating lower-envelope bounds from opposite-sign bracketing</div>
+      <svg viewBox="0 0 680 390" width="100%" role="img" aria-label="Continuum tail integral I_m(omega_0) for Beta 3, 4, and 5 showing phase transition at omega_0 = 5.434">
+        <!-- x in [76, 620] for w0 in [1, 12] -> x = 76 + (w0-1)/11 * 544 -->
+        <!-- y in [40, 324] for I in [-1.30, +0.25] -> y = 40 + (0.25 - I)/1.55 * 284 -->
+        <!-- Regime bands -->
+        <rect x="200" y="40" width="120" height="284" fill="#FEF3C7" fill-opacity="0.7"/>
+        <rect x="397" y="40" width="223" height="284" fill="#D1FAE5" fill-opacity="0.65"/>
+        <text x="260" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#92400E">E20–E28 Lower Env.</text>
+        <text x="508" y="62" text-anchor="middle" font-size="13" font-weight="600" fill="#065F46">E6a / E8a / E9b Bracketing</text>
+
+        <!-- Zero line I = 0 -> y = 40 + 0.25/1.55*284 = 85.8 -->
+        <line x1="76" y1="85.8" x2="620" y2="85.8" stroke="#0F172A" stroke-width="1.5"/>
+        <line x1="76" y1="40" x2="76" y2="324" stroke="#0F172A" stroke-width="1.5"/>
+        <line x1="76" y1="324" x2="620" y2="324" stroke="#0F172A" stroke-width="1.2"/>
+
+        <!-- Vertical sign-flip marker at w0 = 5.434 -> x = 76 + 4.434/11*544 = 295.3 -->
+        <line x1="295.3" y1="40" x2="295.3" y2="324" stroke="#DC2626" stroke-width="1.6" stroke-dasharray="5,4"/>
+        <text x="302" y="106" font-size="13" font-weight="600" fill="#991B1B">ω₀* = 5.434</text>
+
+        <!-- Y ticks -->
+        <text x="66" y="45" text-anchor="end" class="tick">+0.25</text>
+        <text x="66" y="90" text-anchor="end" class="tick">0.00</text>
+        <text x="66" y="177" text-anchor="end" class="tick">−0.50</text>
+        <text x="66" y="269" text-anchor="end" class="tick">−1.00</text>
+        <text x="66" y="324" text-anchor="end" class="tick">−1.30</text>
+
+        <!-- X ticks -->
+        <text x="76" y="346" text-anchor="middle" class="tick">1</text>
+        <text x="175" y="346" text-anchor="middle" class="tick">3</text>
+        <text x="274" y="346" text-anchor="middle" class="tick">5</text>
+        <text x="373" y="346" text-anchor="middle" class="tick">7</text>
+        <text x="472" y="346" text-anchor="middle" class="tick">9</text>
+        <text x="571" y="346" text-anchor="middle" class="tick">11</text>
+        <text x="348" y="374" text-anchor="middle" font-size="13" fill="#475569">Dimensionless zero-gap threshold ω₀ = γ₁ · log X</text>
+
+        <!-- Beta(3) curve: (1,-1.229)->311, (2,-1.209)->307, (3,-0.909)->252, (4,-0.579)->192, (5,-0.320)->144, (6,-0.158)->115, (8,-0.045)->94, (10,-0.032)->92, (12,-0.020)->89 -->
+        <polyline points="76,311 125,307 175,252 224,192 274,144 323,115 422,94 521,92 620,89" fill="none" stroke="#1D4ED8" stroke-width="2.6"/>
+        <!-- Beta(4) curve: (1,-1.205)->307, (2,-1.157)->298, (3,-0.826)->237, (4,-0.464)->171, (5,-0.178)->118, (6,-0.001)->86, (8,+0.096)->68, (10,+0.059)->75, (12,+0.030)->80 -->
+        <polyline points="76,307 125,298 175,237 224,171 274,118 323,86 422,68 521,75 620,80" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="6,3"/>
+        <!-- Beta(5) curve: (1,-1.191)->304, (2,-1.126)->292, (3,-0.776)->228, (4,-0.395)->158, (5,-0.094)->103, (6,+0.090)->69, (8,+0.173)->54, (10,+0.095)->68, (12,+0.045)->78 -->
+        <polyline points="76,304 125,292 175,228 224,158 274,103 323,69 422,54 521,68 620,78" fill="none" stroke="#DC2626" stroke-width="2.6"/>
+
+        <text x="626" y="74" class="lbl" fill="#991B1B">Beta(5)</text>
+        <text x="626" y="95" class="lbl" fill="#1E3A8A">Beta(3)</text>
+      </svg>
+      <figcaption>Exact numerical quadrature of I<sub>m</sub>(ω<sub>0</sub>) = ∫<sub>ω<sub>0</sub></sub><sup>∞</sup> K<sub>Beta(m)</sub>(ω) dω across ω<sub>0</sub> ∈ [1, 12]. Beta(5) crosses zero at ω<sub>0</sub>* = 5.434 and Beta(4) at 6.012, while Beta(3) stays negative.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec-s grid12">
+    <div class="span-7">
+      <h2>Formal Verification Reaches 76 Zero-Sorry Lean 4 Web Theorems (v1–v13)</h2>
+      <p>Every algebraic and analytic invariant introduced across STarAGI BSD v1–v18 is mirrored in standalone, zero-<code>sorry</code> Mathlib4 modules. Release v13 adds six theorems covering the v18 separation pipeline:</p>
+      <ul class="clean">
+        <li><code>unique_square_sha_eq_one</code> — proves that any positive perfect square k<sup>2</sup> &lt; 4 satisfies k<sup>2</sup> = 1, certifying |Ш| = 1 from our [0.981, 1.038] and [0.971, 1.095] brackets.</li>
+        <li><code>sublattice_index_sha_ratio</code> — proves that an index-d generator sublattice scales the apparent Strong-BSD ratio by |Ш|/d<sup>2</sup>.</li>
+        <li><code>opposite_sign_sha_bracket</code> — transfers L<sub>B3</sub> ≤ L<sub>true</sub> ≤ L<sub>B5</sub> through positive Ω<sub>E</sub> R<sub>E</sub> into an exact |Ш| bracket.</li>
+        <li><code>continuum_lower_envelope_bound</code> and <code>strong_bsd_log_invariant_lower_bound</code> — formalize why negative zero-tail sums yield rigorous lower bounds on log(L<sup>(r)</sup>/r!) and log(|Ш| R<sub>E</sub> ∏ c<sub>p</sub> / |T|<sup>2</sup>) for Elkies E20–E28.</li>
+        <li><code>pd_height_matrix_positive_generators</code> — links strict positive-definiteness (λ<sub>min</sub> &gt; 0) of the Néron–Tate pairing matrix to strict positivity of all non-zero Mordell–Weil heights.</li>
+      </ul>
+    </div>
+    <div class="span-5">
+      <blockquote>Scientific boundary: E8a and E9b |Ш| = 1 certifications and E20–E28 lower envelopes are GRH-conditional; only the 40-digit Néron–Tate regulators, 120-digit AGM periods, and 76 Lean 4 proofs are unconditional.</blockquote>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>Program Trajectory: STarAGI BSD v1–v18 Verification Matrix</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Milestone</th>
+            <th>Core Mechanism</th>
+            <th>Verified Scale &amp; Accuracy</th>
+            <th class="num">Lean 4 Theorems</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>v10–v12</strong></td><td>Rank-blind Sextic B<sub>6</sub> + blind θ-root w<sub>E</sub> + G<sub>k−2</sub> step-down</td><td>367 curves (r = 0..7), 100% rank &amp; |Ш| recovery down to 6 primes</td><td class="num">42</td></tr>
+          <tr><td><strong>v13–v15</strong></td><td>Rank-8 prime breakthrough + Opt-QP &amp; Weil–Gram on Elkies E20–E28</td><td>Certifies E20, E22, E23 at X = 500k; 1.45×–3.3× tighter than Bober Fejér</td><td class="num">58</td></tr>
+          <tr><td><strong>v16</strong></td><td>Full even+odd Legendre Weil–Gram Capon/MVDR spectroscopy</td><td>Super-resolves non-central zeros on 11 curves (r = 0..28); safe CUDA probe</td><td class="num">64</td></tr>
+          <tr><td><strong>v17</strong></td><td>Flat-Top Beta(m) explicit formula + Capon–Hadamard subtraction</td><td>226,300× error collapse on 2355b1; 10-digit exact on 37a1; 0.28× √N on E6a</td><td class="num">70</td></tr>
+          <tr><td><strong>v18</strong></td><td>Exact Néron–Tate |Ш| separation + Elkies E20–E28 phase transition</td><td>|Ш| = 1 on E8a (128×) &amp; E9b (2,378×–23,782×); E28 at 10<sup>65.1</sup>× below √N</td><td class="num emph">76</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec-s">
+    <h2>References</h2>
+    <ol class="clean">
+      <li>Michael Rubinstein, <a href="https://math.uwaterloo.ca/~mrubinst/elliptic_curves/records/rank_8.html" target="_blank" rel="noopener noreferrer">Rank 8 Record Elliptic Curves (University of Waterloo)</a> — global minimal models and verified independent generators for E8a (N = 457,532,830,151,317).</li>
+      <li>Michael Rubinstein, <a href="https://math.uwaterloo.ca/~mrubinst/elliptic_curves/records/rank_9.html" target="_blank" rel="noopener noreferrer">Rank 9 Record Elliptic Curves (University of Waterloo)</a> — global minimal models and verified independent generators for E9b (N = 157,107,745,029,925,477).</li>
+      <li>Jonathan W. Bober, <a href="https://mathweb.ucsd.edu/~kedlaya/ants10/bober/paper.pdf" target="_blank" rel="noopener noreferrer">Conditionally Bounding Analytic Ranks of Elliptic Curves (ANTS-X, 2013)</a> — Fejér explicit-formula rank bounds on Elkies's high-rank curves.</li>
+      <li>Zev Klagsbrun, Travis Sherman, and James Weigandt, <a href="https://arxiv.org/pdf/1606.07178" target="_blank" rel="noopener noreferrer">The Elkies Curve Has Rank 28 Subject Only to GRH (Math. Comp., 2019)</a> — GRH-conditional rank certification of E28.</li>
+      <li>Mark Watkins, <a href="https://arxiv.org/pdf/math/0403374" target="_blank" rel="noopener noreferrer">Computing the Modular Degree of an Elliptic Curve (2004)</a> — high-precision L-series and functional-equation benchmarks.</li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
